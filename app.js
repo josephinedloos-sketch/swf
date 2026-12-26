@@ -383,17 +383,26 @@ $("chatForm").addEventListener("submit", (event) => {
 $("intakeForm").addEventListener("submit", (event) => {
   event.preventDefault();
   const submission = {
+    id: Date.now(),
     category:$("intakeCategory").value,
     subject:$("intakeSubject").value.trim(),
     country:$("intakeCountry").value.trim(),
     contact:$("intakeContact").value.trim(),
     details:$("intakeDetails").value.trim(),
     consent:$("intakeConsent").checked,
-    submittedAt:new Date().toISOString()
+    consentToPublish:$("intakeConsent").checked,
+    status:"pending",
+    sensitiveFlag:/\b(threat|weapon|gun|bomb|kidnap|drug|violence|harass)\b/i.test($("intakeSubject").value+" "+$("intakeDetails").value),
+    moderatorNote:"",
+    submittedAt:new Date().toISOString(),
+    createdAt:new Date().toISOString()
   };
   const submissions = loadLocal("sbwf_submissions", []);
   submissions.unshift(submission);
   saveLocal("sbwf_submissions", submissions.slice(0,20));
+  const reviewQueue = loadLocal("sbwfLocalIntakes", []);
+  reviewQueue.unshift(submission);
+  saveLocal("sbwfLocalIntakes", reviewQueue.slice(0,20));
   $("intakeForm").reset();
   setStatus("intakeStatus", "Saved for review on this device. This demo has not sent the enquiry to a live service.");
 });
