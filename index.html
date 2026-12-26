@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07152d">
+  <meta name="description" content="Supreme Brotherhood World Forum — global community, culture, public-interest news and service.">
+  <title>SBWF | Supreme Brotherhood World Forum</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2248%22 fill=%22%2307152d%22/><text x=%2250%22 y=%2268%22 text-anchor=%22middle%22 font-size=%2258%22 fill=%22%23d7a94b%22 font-family=%22Georgia%22>S</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="topbar">GLOBAL COMMUNITY • CULTURE • SERVICE <span>WORLDWIDE EDITION</span></div>
+  <header>
+    <a class="brand" href="#home"><b class="crest">S</b><span><strong>SBWF</strong><small>SUPREME BROTHERHOOD<br>WORLD FORUM</small></span></a>
+    <button id="menu" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    <nav id="nav">
+      <a href="#about">About</a><a href="#radio">Radio</a><a href="#presenter">AI Presenter</a>
+      <a href="#news">News Watch</a><a href="#academy">Peace &amp; rights</a><a href="#recognition">Recognition</a><a href="#community">Community</a><a href="#contact">Contact</a>
+      <a href="#memberHub">Member forum</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="spot"></div>
+      <div class="hero-copy">
+        <label>✦ A WORLDWIDE COMMUNITY PLATFORM</label>
+        <h1>ONE WORLD.<br><i>ONE UNITY.</i><br>ONE PURPOSE.</h1>
+        <p>A shared platform for heritage, positive connection, responsible public information and community support across the world.</p>
+        <a class="button" href="#about">DISCOVER SBWF ↗</a>
+        <a class="button ghost" href="#radio">EXPLORE RADIO</a>
+        <div class="meta">🌍 Worldwide perspective　　🤝 Community first　　🕊️ Peaceful purpose</div>
+      </div>
+      <div class="orb"><div class="orbinner"><b>SBWF</b><small>GLOBAL<br>FORUM</small></div></div>
+    </section>
+
+    <div class="ticker"><b>SBWF WORLD DESK</b><span>Community • Culture • Education • Welfare • Public-interest reporting</span></div>
+
+    <section class="section" id="about">
+      <label>01 / WHO WE ARE</label>
+      <div class="two">
+        <h2>A global home for <i>positive connection.</i></h2>
+        <div><p class="lead">SUPREME BROTHERHOOD WORLD FORUM (SBWF) is an open, peaceful and service-led worldwide community platform.</p><p>We bring together community voices, cultural knowledge, responsible reporting and practical opportunities. Our public platform is designed to welcome people across countries and generations.</p><p class="founder-note"><strong>Founder:</strong> Joshua Okposio, also known as Oluwarichies.</p></div>
+      </div>
+    </section>
+
+    <section class="section member-hub" id="memberHub">
+      <label>05 / MEMBERS-ONLY FORUM</label>
+      <h2>Worldwide member <i>forum network</i></h2>
+      <p>Access is for invited EiYE members only. This demo uses an invite-code gate; production access must be verified by an authenticated backend, not by browser code alone.</p>
+      <div class="member-gate" id="memberGate">
+        <h3>Enter a member invite</h3>
+        <form id="inviteForm">
+          <input id="inviteCode" type="password" placeholder="Invite code" maxlength="80" required autocomplete="off">
+          <button class="button" type="submit">ENTER MEMBER FORUM</button>
+          <p id="inviteStatus" class="status" role="status"></p>
+        </form>
+      </div>
+      <div class="forum-area" id="forumArea" hidden>
+        <div class="forum-toolbar">
+          <b>EiYE Member Forum</b>
+          <button id="memberLogout" class="button secondary" type="button">LOCK FORUM</button>
+        </div>
+        <div class="forum-grid">
+          <article><label>AFRICA</label><h3>West Africa Forum</h3><p>Nigeria · Ghana · Benin · Liberia · Sierra Leone</p><button type="button" class="button forum-open" data-forum="West Africa">OPEN FORUM</button></article>
+          <article><label>EUROPE</label><h3>European Forum</h3><p>United Kingdom · France · Germany · Italy · Spain</p><button type="button" class="button forum-open" data-forum="Europe">OPEN FORUM</button></article>
+          <article><label>AMERICAS</label><h3>Americas Forum</h3><p>United States · Canada · Caribbean · South America</p><button type="button" class="button forum-open" data-forum="Americas">OPEN FORUM</button></article>
+        </div>
+        <div id="forumRoom" class="forum-room" hidden>
+          <h3 id="forumRoomTitle"></h3>
+          <div id="forumPosts" class="chat-feed"></div>
+          <form id="forumPostForm"><textarea id="forumPost" maxlength="1000" placeholder="Post a member update…" required></textarea><button class="button" type="submit">POST FOR REVIEW</button></form>
+        </div>
+        <section class="safety-reporting" id="safetyReporting">
+          <label>MEMBER SAFETY DESK</label>
+          <h3>Community safety &amp; crime reporting</h3>
+          <p>Use this form to request moderator follow-up. It does not contact police or emergency services. If anyone is in immediate danger, contact the local emergency number or authorized authorities now.</p>
+          <div class="safety-guidance">
+            <strong>Preserve evidence safely:</strong> keep original messages, dates and records unchanged; do not investigate, confront, publish, or send sensitive evidence through this demo. Share evidence directly with authorized authorities through their official channels.
+          </div>
+          <form id="incidentForm" class="incident-form">
+            <label for="incidentType">Report category</label>
+            <select id="incidentType" required>
+              <option value="">Select a category</option>
+              <option>Threat or immediate safety concern</option>
+              <option>Fraud or financial concern</option>
+              <option>Harassment or discrimination</option>
+              <option>Other community safety concern</option>
+            </select>
+            <label for="incidentCountry">Country or region</label>
+            <input id="incidentCountry" maxlength="80" required placeholder="Country / region">
+            <label for="incidentDate">When did it happen?</label>
+            <input id="incidentDate" type="date" required>
+            <label for="incidentSummary">Brief summary (do not include names, addresses, phone numbers, or graphic details)</label>
+            <textarea id="incidentSummary" maxlength="1200" required placeholder="Describe what happened using only information needed for moderator follow-up."></textarea>
+            <label class="consent"><input id="incidentTruth" type="checkbox" required> I believe this report is accurate to the best of my knowledge and understand it will be reviewed by a moderator.</label>
+            <button class="button" type="submit">SUBMIT TO MODERATION</button>
+            <p id="incidentStatus" class="status" role="status"></p>
+          </form>
+          <p class="security-note">Demo only: reports are held temporarily in this browser’s memory and cleared when the page reloads. Nothing is transmitted, retained by SBWF, or automatically referred to authorities.</p>
+        </section>
+      </div>
+
+      <div class="governance-grid">
+        <article>
+          <label>MEMBER OFFICES</label>
+          <h3>Regional roles</h3>
+          <ul><li>Worldwide Coordinator</li><li>Regional Coordinator</li><li>Country Administrator</li><li>Forum Moderator</li><li>Finance Officer</li><li>Treasury Reviewer</li></ul>
+        </article>
+        <article>
+          <label>DAILY FINANCE RULES</label>
+          <h3>Admin-controlled wallet</h3>
+          <p>Only the owner/admin authorizes wallets, balances, payouts and reconciliations. Finance officers can prepare requests but cannot send funds.</p>
+          <ul><li>Two-person approval for payouts</li><li>Daily transaction limit</li><li>Role-based access</li><li>Audit trail and receipts</li><li>Stripe account verification required</li></ul>
+        </article>
+        <article class="admin-wallet">
+          <label>OWNER ADMINISTRATION</label>
+          <h3>Secure wallet console</h3>
+          <p class="security-note">Demo only. Browser storage is not secure financial infrastructure. Real Stripe payments require a server, verified account, encryption and an owner-only access policy.</p>
+          <form id="adminWalletForm">
+            <input id="adminPass" type="password" placeholder="Admin demo PIN" maxlength="40" autocomplete="off">
+            <button class="button" type="submit">UNLOCK DEMO WALLET</button>
+          </form>
+          <div id="adminWallet" hidden>
+            <label for="memberInviteCode">Member invite code</label>
+            <input id="memberInviteCode" type="text" maxlength="80" placeholder="Set a private invite code">
+            <label for="walletBalance">Recorded balance</label>
+            <input id="walletBalance" type="number" min="0" step="0.01" value="0">
+            <label for="walletCurrency">Currency</label>
+            <select id="walletCurrency"><option>USD</option><option>NGN</option><option>GBP</option><option>EUR</option><option>CAD</option></select>
+            <button id="saveWallet" class="button" type="button">SAVE DEMO RECORD</button>
+            <p id="walletStatus" class="status" role="status"></p>
+            <div id="moderationConsole" class="moderation-console">
+              <label>MODERATOR REVIEW QUEUE · DEMO ONLY</label>
+              <div id="incidentQueue"><p>No reports in this page session.</p></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section dark" id="radio">
+      <label>02 / SBWF MEDIA</label>
+      <h2>SBWF <i>Network News Radio</i></h2>
+      <p>Stories, conversations and voices from across our world.</p>
+      <div class="radio">
+        <div class="radio-art"><b>SBWF</b><small>NETWORK NEWS RADIO</small><div class="wave">▂ ▅ ▃ ▇ ▄ ▆ ▂ ▅ ▃ ▇ ▄</div></div>
+        <div><label>THE GLOBAL SOUND OF COMMUNITY</label><h3>Listen. Learn.<br>Stay connected.</h3><p>Explore public news and information stations. Verify station ownership and local availability before rebroadcasting.</p>
+          <label for="radioRegion" class="radio-label">Public radio region</label>
+          <select id="radioRegion" aria-label="Public radio region">
+            <option value="worldwide">Worldwide</option>
+            <option value="NG">Nigeria</option>
+            <option value="GH">Ghana</option>
+            <option value="GB">United Kingdom</option>
+            <option value="US">United States</option>
+            <option value="CA">Canada</option>
+          </select>
+          <select id="radioStation" aria-label="Public radio station"><option value="">Loading stations…</option></select>
+          <div class="radio-actions"><button id="radioPlay" class="button" type="button">▶ LISTEN LIVE</button><a id="radioSource" class="button secondary" href="#" target="_blank" rel="noopener noreferrer">STATION WEBSITE</a></div>
+          <audio id="radioPlayer" controls preload="none" style="width:100%;margin:18px 0"></audio>
+          <p id="radioStatus" class="pending" role="status">Loading public station details…</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section presenter" id="presenter">
+      <label>03 / SBWF DIGITAL NEWSROOM</label>
+      <h2>Meet the <i>AI News Presenter.</i></h2>
+      <p>Prepare a news script and let the digital presenter read it aloud. Review facts and sources before broadcasting.</p>
+      <div class="studio">
+        <div class="anchor">
+          <div class="avatar"><div class="hair"></div><div class="face"><i></i><i></i><b></b></div><div class="suit"></div></div>
+          <span>SBWF DIGITAL ANCHOR</span><small>AI-GENERATED VOICE • NOT A REAL PERSON</small>
+        </div>
+        <div class="scriptbox">
+          <div class="studio-head"><b>NEWS PRESENTER STUDIO</b><span class="onair">● READY</span></div>
+          <label for="script">PRESENTER SCRIPT</label>
+          <textarea id="script" maxlength="4500">Good day, and welcome to the SBWF Global News Desk. This is a demonstration bulletin. Our newsroom is preparing responsible public-interest updates from verified public sources. Every story must be checked, dated and attributed before publication. Stay informed, stay respectful, and stay connected. This is SBWF Network News Radio.</textarea>
+          <div class="controls">
+            <select id="voiceLang" aria-label="Voice language"><option value="en-NG">English (Nigeria, if available)</option><option value="en-GB">English (UK)</option><option value="en-US">English (US)</option><option value="yo-NG">Yoruba (if available)</option></select>
+            <select id="voiceType" aria-label="Presenter voice"><option value="female">Female presenter</option><option value="male">Male presenter</option></select>
+          </div>
+          <div class="actions"><button id="speak" class="button" type="button">▶ PLAY PRESENTER</button><button id="stop" class="button secondary" type="button">■ STOP</button></div>
+          <p id="voiceStatus" class="status" aria-live="polite">Ready. Voice availability depends on the browser and device.</p>
+          <small class="disclaimer">This version uses speech voices available on the visitor’s device. It does not generate a photorealistic talking video or fetch breaking news automatically.</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="section news" id="news">
+      <label>04 / PUBLIC INFORMATION</label><h2>Global <i>News Watch</i></h2>
+      <div class="news-tools">
+        <label for="newsRegion">Public news region</label>
+        <select id="newsRegion" aria-label="Public news region">
+          <option value="worldwide">Worldwide</option>
+          <option value="ng">Nigeria</option>
+          <option value="gh">Ghana</option>
+          <option value="gb">United Kingdom</option>
+          <option value="us">United States</option>
+          <option value="ca">Canada</option>
+        </select>
+        <button id="newsRefresh" class="button" type="button">REFRESH PUBLIC NEWS</button>
+      </div>
+      <p id="newsStatus" class="status" role="status">Loading public EiYE-related news…</p>
+      <div id="newsFeed" class="cards" aria-live="polite"></div>
+      <div class="two"><div><h3>Facts first. Sources visible.</h3><p>SBWF news items should show their original source, publication date, location and editorial review. Corrections should be visible.</p></div><div class="notice">Public sources only. No private-group monitoring, personal tracking, doxxing or identity profiling. Clearly distinguish verified reporting, opinion and community announcements.</div></div>
+    </section>
+
+    <section class="section orientation" id="academy">
+      <label>PEACE &amp; HUMAN RIGHTS ORIENTATION</label>
+      <h2>Knowledge, dignity, <i>and peaceful action.</i></h2>
+      <p>This public-learning series is for community members and allies. It is not training for law enforcement, investigations, confrontation, or force. No group has authority to act above the law.</p>
+      <div class="orientation-grid">
+        <details open>
+          <summary>Lesson 1 — History and source awareness</summary>
+          <p>Preliminary public accounts commonly place Eiye (also called the National Association of Air Lords) within Nigerian university student-confraternity history, with origins often associated with the University of Ibadan in the early 1960s. This summary has not been independently source-checked; accounts of its founding and named founders vary. The site withholds founder names until supported by reliable primary records or independent scholarship. Distinguish allegations from court findings, and never treat identity alone as proof of wrongdoing.</p>
+        </details>
+        <details>
+          <summary>Lesson 2 — Human rights belong to everyone</summary>
+          <p>Every person has equal dignity and protection without discrimination. Respect life, liberty, privacy, expression, peaceful assembly, due process, and freedom from torture or arbitrary detention. Suspected offenders retain rights; only authorized institutions using lawful procedures may investigate, arrest, charge, and adjudicate.</p>
+          <a href="https://www.un.org/en/about-us/universal-declaration-of-human-rights" target="_blank" rel="noopener noreferrer">Read the Universal Declaration of Human Rights ↗</a>
+        </details>
+        <details>
+          <summary>Lesson 3 — De-escalation and immediate safety</summary>
+          <p>Do not confront or pursue a suspected person. Create distance, move to a safe public place, avoid threats and weapons, and contact the local emergency service when there is immediate danger. Follow directions from authorized responders and do not obstruct their work.</p>
+        </details>
+        <details>
+          <summary>Lesson 4 — Responsible reporting and evidence</summary>
+          <p>Report concerns through official local channels. Preserve original messages or records without editing them; note when and where you received them. Do not conduct surveillance, interrogate people, trespass, publish accusations, collect unnecessary personal data, or upload sensitive evidence to this demo.</p>
+        </details>
+        <details>
+          <summary>Lesson 5 — Nonviolent civic action</summary>
+          <p>Support communities through lawful advocacy, education, mediation by qualified neutral professionals, verified public information, and transparent service projects. Seek consent, protect privacy, and make complaints and corrections accessible.</p>
+          <a href="https://www.ohchr.org/en/special-procedures/sr-human-rights-defenders/declaration-human-rights-defenders" target="_blank" rel="noopener noreferrer">Read the UN Declaration on Human Rights Defenders ↗</a>
+        </details>
+      </div>
+      <div class="conduct">
+        <h3>Community code of conduct</h3>
+        <div class="conduct-grid">
+          <p><strong>Never intimidate.</strong> No threats, coercion, retaliation, extortion, hazing, or forced membership.</p>
+          <p><strong>No vigilante powers.</strong> No weapons, patrols to detain, searches, arrests, punishment, or impersonation of police, military, courts, or government.</p>
+          <p><strong>Protect equal rights.</strong> No discrimination, doxxing, harassment, collective blame, or publication of unverified accusations.</p>
+          <p><strong>Account for decisions.</strong> Use clear rules, independent complaints, conflict-of-interest disclosures, and fair review.</p>
+          <p><strong>Keep service transparent.</strong> Publish programme purposes and financial summaries; do not promise immunity, official status, or protection from law.</p>
+          <p><strong>Cooperate lawfully.</strong> Refer emergencies and suspected crimes to authorized local services; never obstruct investigations or pressure witnesses.</p>
+        </div>
+        <p class="conduct-note">Members who violate these safeguards should be suspended from community activities pending a fair review and, where appropriate, referred to the proper authorities. These standards do not grant legal authority or replace local law.</p>
+      </div>
+    </section>
+
+    <section class="section recognition" id="recognition">
+      <label>06 / RECOGNITION &amp; SAFETY</label>
+      <h2>Advocate for lawful recognition <i>without unlawful power.</i></h2>
+      <p>SBWF may pursue registration and community partnerships with appropriate public authorities. It must never represent itself as government, police, a court or an emergency service. Members must use licensed legal channels for reporting crime, seeking justice or resolving disputes.</p>
+      <div class="recognition-grid">
+        <article>
+          <label>1 / LEGAL REGISTRATION</label>
+          <h3>Worldwide and local compliance</h3>
+          <ul><li>Choose a properly registered legal entity in each operating jurisdiction</li><li>Obtain association, charity or civil-society registration where applicable</li><li>Consult local counsel on data, finance, labour and anti-extortion rules</li><li>Publish registration numbers and accountable officers</li></ul>
+        </article>
+        <article>
+          <label>2 / PUBLIC-LAW PARTNERSHIPS</label>
+          <h3>Lawful cooperation</h3>
+          <ul><li>Apply to recognized justice, police or community-safety liaison offices</li><li>Use memoranda of understanding for approved community projects</li><li>Provide trained observers and verified public information only</li><li>No arrests, detention, threats, searches or independent punishment</li></ul>
+        </article>
+        <article>
+          <label>3 / MEMBER IDENTIFICATION</label>
+          <h3>Clear, non-official credentials</h3>
+          <ul><li>Issue digital or physical cards only after verified membership</li><li>Mark every card “COMMUNITY MEMBER — NO LAW-ENFORCEMENT AUTHORITY”</li><li>Use uniform rules that identify the organization but never impersonate police or military</li><li>Include expiry date, member number and official revocation process</li></ul>
+        </article>
+      </div>
+      <div class="safety-banner">
+        <strong>SAFER ACTION STANDARD</strong>
+        <span>Report violence or crime to the local emergency or authorized investigative authority. Preserve evidence and protect privacy. Never organize vigilante action, coercion or retaliation.</span>
+      </div>
+    </section>
+
+    <section class="section" id="community">
+      <label>05 / PEOPLE &amp; PROGRAMMES</label><h2>Connection that <i>creates value.</i></h2>
+      <div class="two">
+        <div><h3>Member discussion room</h3><p>Sign in to participate. New posts are reviewed before appearing publicly.</p><div id="chatFeed" class="chat-feed">Loading community messages…</div><form id="chatForm"><textarea id="chatMessage" maxlength="1000" placeholder="Share a respectful community update…" required></textarea><button class="button" type="submit">SIGN IN &amp; POST</button><p id="chatStatus" class="status"></p></form></div>
+        <div><h3>Member profile</h3><form id="profileForm"><input id="profileName" placeholder="Display name" maxlength="60" required><input id="profileCountry" placeholder="Country" maxlength="80"><textarea id="profileBio" placeholder="Short introduction (optional)" maxlength="500"></textarea><button class="button" type="submit">SAVE PROFILE</button><p id="profileStatus" class="status"></p></form></div>
+      </div>
+      <div class="cards">
+        <article><b>◎</b><label>COMMUNITY</label><h3>Global Connections</h3><p>Public chapters, community events, announcements and respectful cross-border dialogue.</p></article>
+        <article><b>✳</b><label>EDUCATION</label><h3>Learning &amp; Opportunity</h3><p>Knowledge sharing, skills development, mentoring and educational opportunities.</p></article>
+        <article><b>♡</b><label>WELFARE</label><h3>Community Support</h3><p>Transparent support initiatives for families, emergencies, health and livelihoods.</p></article>
+      </div>
+    </section>
+
+    <section class="section dark principles">
+      <label>06 / OUR COMMITMENT</label><h2>Unity with <i>integrity.</i></h2>
+      <div class="cards"><article><label>01</label><h3>Peaceful participation</h3><p>Respect for human rights, local laws and every person's dignity.</p></article><article><label>02</label><h3>Transparent service</h3><p>Clear programme rules, accountable decisions and reporting.</p></article><article><label>03</label><h3>Responsible media</h3><p>Verified sources, privacy protection and corrections.</p></article></div>
+    </section>
+
+    <section class="contact" id="contact">
+      <label>07 / GET IN TOUCH</label><h2>Build a better connection.<br><i>Start a conversation.</i></h2><p>Official enquiries, partnerships, media contributions and programme information.</p>
+      <form id="intakeForm" class="intake-form">
+        <select id="intakeCategory" required><option value="">Choose enquiry type</option><option>Community news</option><option>Partnership</option><option>Welfare support</option><option>Education</option><option>Media contribution</option><option>General enquiry</option></select>
+        <input id="intakeSubject" placeholder="Subject" maxlength="160" required><input id="intakeCountry" placeholder="Country"><input id="intakeContact" placeholder="Email or contact (optional)"><textarea id="intakeDetails" placeholder="Tell us more…" maxlength="5000" required></textarea>
+        <label class="consent"><input type="checkbox" id="intakeConsent" required> I agree that SBWF may review this contribution for possible publication.</label><button class="button" type="submit">SEND FOR REVIEW</button><p id="intakeStatus" class="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+  <footer><b>SBWF · SUPREME BROTHERHOOD WORLD FORUM</b><span>ONE WORLD — ONE UNITY — ONE PURPOSE.</span><small>© <span id="year"></span> SBWF</small></footer>
+  <button id="toTop" class="to-top" type="button" aria-label="Back to top">↑</button>
+  <script src="app.js"></script>
+</body>
+</html>
