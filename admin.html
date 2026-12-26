@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SBWF Owner &amp; Admin Review</title>
+  <style>
+    body{margin:0;background:#f3efe6;color:#17243a;font:14px Arial}header{background:#07152d;color:#fff;padding:24px 6%;border-bottom:3px solid #e6b85d}main{max-width:1050px;margin:30px auto;padding:0 18px}.notice,.item,.empty{background:#fff;padding:18px;margin:14px 0;line-height:1.6}.notice{border-left:4px solid #e6b85d}.item{border-top:3px solid #e6b85d}.meta{color:#687487;font-size:11px}.tag{display:inline-block;background:#e8edf3;padding:5px 8px;margin:5px}.flag{background:#fce4e4;color:#922b2b}button,select,textarea{font:inherit;padding:10px}button{background:#07152d;color:#fff;border:0;cursor:pointer;margin:4px}button:disabled{cursor:wait;opacity:.55}.danger{background:#9b3438}.secondary{background:#526174}textarea{width:100%;min-height:55px;box-sizing:border-box}h3{margin:10px 0}.item p{white-space:pre-wrap;overflow-wrap:anywhere}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  </style>
+</head>
+<body>
+  <header><b>SBWF · OWNER &amp; AUTHORISED ADMIN REVIEW</b><p>Private submissions, directory requests and humanitarian enquiries.</p></header>
+  <main>
+    <div class="notice"><b>Confidentiality:</b> Only the project owner and authorised administrator collaborators should retrieve submissions. Do not publish private contact details or unverified allegations. Immediate threats should be referred to lawful emergency services.</div>
+    <div class="toolbar"><div><h1>Submission review</h1><div id="status" role="status" aria-live="polite">Checking review queue…</div></div><div>
+      <select id="filter" aria-label="Filter submissions"><option value="all">All submissions</option><option value="pending">Pending</option><option value="under_review">Under review</option><option value="approved">Approved</option><option value="rejected">Rejected</option><option value="flagged">Sensitive-term flagged</option></select>
+      <button id="refresh" type="button">Refresh</button>
+    </div></div>
+    <div id="items"><div class="empty">Loading secure review queue…</div></div>
+  </main>
+  <script>
+    const items=document.getElementById("items"),statusEl=document.getElementById("status"),filter=document.getElementById("filter");
+    let submissions=[];
+    function node(tag,cls,txt){const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el}
+    function render(){
+      items.replaceChildren();
+      const list=submissions.filter(x=>filter.value==="all"||(filter.value==="flagged"?x.sensitiveFlag:x.status===filter.value));
+      if(!list.length){items.append(node("div","empty","No submissions in this view."));return}
+      list.forEach(s=>{
+        const card=node("article","item");
+        card.append(node("div","meta","#"+s.id+" · "+(s.category||"submission").toUpperCase()+" · "+new Date(s.createdAt).toLocaleString()));
+        card.append(node("h3","",s.subject||"Untitled submission"));
+        card.append(node("span","tag",(s.status||"pending").toUpperCase()));
+        if(s.sensitiveFlag)card.append(node("span","tag flag","SENSITIVE-TERM REVIEW"));
+        if(s.organisationName)card.append(node("div","meta","Organisation: "+s.organisationName+" · Country: "+(s.country||"Not supplied")));
+        card.append(node("p","",s.details||""));
+        if(s.contact)card.append(node("div","meta","Private contact: "+s.contact));
+        if(s.consentToPublish)card.append(node("span","tag","Directory publication consent supplied"));
+        const note=node("textarea");note.placeholder="Private moderator note";note.maxLength=1000;note.value=s.moderatorNote||"";
+        card.append(node("label","","Moderator note"),note);
+        const actions=node("div","");
+        [["under_review","Mark under review","secondary"],["approved","Approve",""],["rejected","Reject","danger"]].forEach(([value,label,cls])=>{
+          const button=node("button",cls,label);button.type="button";
+          button.addEventListener("click",()=>review(s.id,value,note.value,button));actions.append(button);
+        });
+        card.append(actions);items.append(card);
+      });
+    }
+    async function load(){
+      statusEl.textContent="Loading submissions…";
+      try{
+        const response=await fetch("api/admin/sbwf-intakes",{redirect:"manual"});
+        if(response.status===401||response.type==="opaqueredirect"){
+          const data=response.status===401?await response.json().catch(()=>({})):{};
+          location.href=data.login_url||"https://hatchable.com/console/login";return;
+        }
+        if(response.status===403){statusEl.textContent="Owner or authorised admin access is required.";items.replaceChildren(node("div","empty","This review area is restricted."));return}
+        const data=await response.json();
+        if(!response.ok)throw Error(data.error||"Could not load queue");
+        submissions=data.submissions||[];
+        statusEl.textContent=submissions.length+" private submission(s) · owner/admin access";
+        render();
+      }catch(error){
+        submissions=JSON.parse(localStorage.getItem("sbwfLocalIntakes")||"[]");
+        statusEl.textContent=submissions.length+" private submission(s) · local static review";
+        render();
+      }
+    }
+    async function review(id,next,note,button){
+      button.disabled=true;
+      try{
+        const response=await fetch("api/admin/sbwf-intakes",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id,status:next,moderatorNote:note})});
+        const data=await response.json();
+        if(!response.ok)throw Error(data.error||"Update failed");
+        statusEl.textContent="Submission #"+id+" updated.";await load();
+      }catch(error){
+        const stored=JSON.parse(localStorage.getItem("sbwfLocalIntakes")||"[]");
+        const index=stored.findIndex(x=>String(x.id)===String(id));
+        if(index===-1){statusEl.textContent=error.message;button.disabled=false;return}
+        stored[index].status=next;stored[index].moderatorNote=note;
+        localStorage.setItem("sbwfLocalIntakes",JSON.stringify(stored));
+        statusEl.textContent="Submission #"+id+" updated locally.";await load();
+      }
+    }
+    document.getElementById("refresh").addEventListener("click",load);
+    filter.addEventListener("change",render);
+    load();
+  </script>
+</body>
+</html>
