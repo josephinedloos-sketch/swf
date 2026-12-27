@@ -1,5 +1,29 @@
 const $ = (id) => document.getElementById(id);
 
+let installPrompt = null;
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  installPrompt = event;
+  if ($("installApp")) $("installApp").hidden = false;
+});
+if ($("installApp")) {
+  $("installApp").addEventListener("click", async () => {
+    if (!installPrompt) return;
+    installPrompt.prompt();
+    await installPrompt.userChoice;
+    installPrompt = null;
+    $("installApp").hidden = true;
+  });
+}
+window.addEventListener("appinstalled", () => {
+  if ($("installApp")) $("installApp").hidden = true;
+});
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
+
 $("year").textContent = new Date().getFullYear();
 $("menu").addEventListener("click", () => {
   const open = $("nav").classList.toggle("open");

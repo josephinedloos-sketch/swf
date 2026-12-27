@@ -1,0 +1,19 @@
+{
+  "name": "SBWF — Supreme Brotherhood World Forum",
+  "short_name": "SBWF",
+  "description": "A worldwide community platform for culture, public information, peace and service.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#07152d",
+  "theme_color": "#07152d",
+  "icons": [
+    {
+      "src": "assets/sbwf-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

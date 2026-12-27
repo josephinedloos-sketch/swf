@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07152d">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://hatchable.com; img-src 'self' data:; base-uri 'self'; form-action 'self'">
   <title>SBWF Owner &amp; Admin Review</title>
   <style>
     body{margin:0;background:#f3efe6;color:#17243a;font:14px Arial}header{background:#07152d;color:#fff;padding:24px 6%;border-bottom:3px solid #e6b85d}main{max-width:1050px;margin:30px auto;padding:0 18px}.notice,.item,.empty{background:#fff;padding:18px;margin:14px 0;line-height:1.6}.notice{border-left:4px solid #e6b85d}.item{border-top:3px solid #e6b85d}.meta{color:#687487;font-size:11px}.tag{display:inline-block;background:#e8edf3;padding:5px 8px;margin:5px}.flag{background:#fce4e4;color:#922b2b}button,select,textarea{font:inherit;padding:10px}button{background:#07152d;color:#fff;border:0;cursor:pointer;margin:4px}button:disabled{cursor:wait;opacity:.55}.danger{background:#9b3438}.secondary{background:#526174}textarea{width:100%;min-height:55px;box-sizing:border-box}h3{margin:10px 0}.item p{white-space:pre-wrap;overflow-wrap:anywhere}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
@@ -11,7 +13,7 @@
 <body>
   <header><b>SBWF · OWNER &amp; AUTHORISED ADMIN REVIEW</b><p>Private submissions, directory requests and humanitarian enquiries.</p></header>
   <main>
-    <div class="notice"><b>Confidentiality:</b> Only the project owner and authorised administrator collaborators should retrieve submissions. Do not publish private contact details or unverified allegations. Immediate threats should be referred to lawful emergency services.</div>
+    <div class="notice"><b>Restricted administration:</b> Do not use this static page as the sole security boundary. Open a live deployment only through a server-side authenticated session with HTTPS, role checks, secure session cookies and audit logging. Do not publish private contact details or unverified allegations. Immediate threats should be referred to lawful emergency services.</div>
     <div class="toolbar"><div><h1>Submission review</h1><div id="status" role="status" aria-live="polite">Checking review queue…</div></div><div>
       <select id="filter" aria-label="Filter submissions"><option value="all">All submissions</option><option value="pending">Pending</option><option value="under_review">Under review</option><option value="approved">Approved</option><option value="rejected">Rejected</option><option value="flagged">Sensitive-term flagged</option></select>
       <button id="refresh" type="button">Refresh</button>
