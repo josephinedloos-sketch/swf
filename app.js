@@ -9,8 +9,12 @@ window.addEventListener("beforeinstallprompt", (event) => {
 if ($("installApp")) {
   $("installApp").addEventListener("click", async () => {
     if (!installPrompt) return;
-    installPrompt.prompt();
-    await installPrompt.userChoice;
+    try {
+      installPrompt.prompt();
+      await installPrompt.userChoice;
+    } catch (error) {
+      console.warn("App install prompt was unavailable:", error);
+    }
     installPrompt = null;
     $("installApp").hidden = true;
   });
@@ -29,7 +33,10 @@ $("menu").addEventListener("click", () => {
   const open = $("nav").classList.toggle("open");
   $("menu").setAttribute("aria-expanded", open);
 });
-document.querySelectorAll("#nav a").forEach((link) => link.addEventListener("click", () => $("nav").classList.remove("open")));
+document.querySelectorAll("#nav a").forEach((link) => link.addEventListener("click", () => {
+  $("nav").classList.remove("open");
+  $("menu").setAttribute("aria-expanded", "false");
+}));
 
 
 function setStatus(id, message) { $(id).textContent = message; }
@@ -370,7 +377,8 @@ $("saveWallet").addEventListener("click", () => {
   saveLocal(walletKey, wallet);
   const inviteCode = $("memberInviteCode").value.trim();
   if (inviteCode) localStorage.setItem(memberInviteKey, inviteCode);
-  setStatus("walletStatus", `Demo record saved: ${wallet.balance.toFixed(2)} ${wallet.currency}. Invite code ${inviteCode ? "updated" : "unchanged"}.`);
+  else localStorage.removeItem(memberInviteKey);
+  setStatus("walletStatus", `Demo record saved: ${wallet.balance.toFixed(2)} ${wallet.currency}. Invite code ${inviteCode ? "updated" : "cleared"}.`);
 });
 
 setForumAccess(sessionStorage.getItem("sbwf_member_access") === "granted");
@@ -397,7 +405,9 @@ $("chatForm").addEventListener("submit", (event) => {
   event.preventDefault();
   const profileName = $("profileName").value.trim();
   if (!profileName) return setStatus("chatStatus", "Save a display name in Member profile first.");
-  messages.push({name:profileName,text:$("chatMessage").value.trim(),time:"Pending review"});
+  const text = $("chatMessage").value.trim();
+  if (!text) return setStatus("chatStatus", "Enter a community update first.");
+  messages.push({name:profileName,text,time:"Pending review"});
   saveLocal("sbwf_messages", messages);
   $("chatMessage").value = "";
   renderMessages();
