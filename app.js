@@ -184,6 +184,107 @@ function selectRadioStation() {
   $("radioSource").style.pointerEvents = station.homepage || station.url ? "auto" : "none";
   $("radioStatus").textContent = `${station.name} selected. Choose LISTEN LIVE to start.`;
   $("radioPlay").dataset.streamUrl = streamUrl || "";
+  loadIcecastPublicStats(streamUrl, station);
+}
+
+function parseIcecastLegacyStats(data) {
+  let stats = data;
+
+  if (Array.isArray(stats)) {
+    stats = stats.find((item) => item && typeof item === "object" && item.icestats) || stats[1] || stats[0];
+  }
+  if (stats && stats.icestats) stats = stats.icestats;
+
+  if (!stats || typeof stats !== "object") return null;
+
+  let sources = stats.source;
+  if (Array.isArray(sources)) return sources;
+  if (sources && typeof sources === "object") {
+    return Object.entries(sources).map(([mount, source]) =>
+      source && typeof source === "object" ? {mount, ...source} : {mount}
+    );
+  }
+  return [];
+}
+
+function findIcecastMount(stats, streamUrl) {
+  if (!streamUrl) return null;
+  const stream = new URL(streamUrl);
+  const mount = stream.pathname.replace(/\/+$/, "") || "/";
+
+  return stats.find((source) => {
+    const listenUrl = source.listenurl || source.listen_url;
+    if (listenUrl) {
+      try {
+        return new URL(listenUrl).pathname.replace(/\/+$/, "") === mount;
+      } catch {
+        return false;
+      }
+    }
+    const sourceMount = String(source.mount || "");
+    return sourceMount === mount || sourceMount === stream.pathname;
+  }) || (stats.length === 1 ? stats[0] : null);
+}
+
+function parseIcecastStatsXml(text) {
+  const document = new DOMParser().parseFromString(text, "application/xml");
+  if (document.querySelector("parsererror")) return [];
+
+  return Array.from(document.querySelectorAll("source")).map((source) => {
+    const values = {};
+    Array.from(source.children).forEach((child) => {
+      values[child.localName || child.tagName] = child.textContent.trim();
+    });
+    const mount = source.getAttribute("mount");
+    if (mount) values.mount = mount;
+    return values;
+  });
+}
+
+async function loadIcecastPublicStats(streamUrl, station) {
+  if (!streamUrl) return;
+
+  try {
+    const stream = new URL(streamUrl);
+    if (!["http:", "https:"].includes(stream.protocol)) return;
+    const endpoints = [
+      new URL("/admin/publicstats.json", stream.origin),
+      new URL("/status-json.xsl", stream.origin)
+    ];
+
+    let sources = null;
+    for (const endpoint of endpoints) {
+      try {
+        const response = await fetch(endpoint.href, {cache:"no-store", credentials:"omit"});
+        if (!response.ok) continue;
+
+        const contentType = response.headers.get("content-type") || "";
+        sources = contentType.includes("json")
+          ? parseIcecastLegacyStats(await response.json())
+          : parseIcecastStatsXml(await response.text());
+        if (sources && sources.length) break;
+      } catch {
+        // Try the compatibility endpoint next.
+      }
+    }
+
+    if (!sources) return;
+    const source = findIcecastMount(sources, streamUrl);
+    if (!source) return;
+
+    const hasListeners = source.listeners !== undefined && source.listeners !== null && String(source.listeners).trim() !== "";
+    const listeners = hasListeners ? Number(source.listeners) : NaN;
+    const title = source["display-title"] || source.title || source.yp_currently_playing;
+    const details = [
+      Number.isFinite(listeners) && listeners >= 0 ? `${listeners} listener${listeners === 1 ? "" : "s"}` : "",
+      title ? `Now: ${title}` : ""
+    ].filter(Boolean).join(" · ");
+    if (details && $("radioPlay").dataset.streamUrl === streamUrl) {
+      $("radioStatus").textContent = `${station.name} selected. ${details}`;
+    }
+  } catch {
+    // The public Radio Browser directory remains usable when a station does not expose public stats.
+  }
 }
 
 async function loadPublicRadio() {
