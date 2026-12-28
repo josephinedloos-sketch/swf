@@ -12,6 +12,7 @@ Supreme Brotherhood World Forum is a static, mobile-first community website depl
 - Optional Icecast public-stats metadata for selected radio mounts
 - Member forum, profile, reports and moderation demos
 - Owner/administrator review console
+- Card exchange information landing page
 - Responsive navigation and mobile layout
 
 ## Run locally

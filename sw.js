@@ -5,6 +5,8 @@ const SHELL = [
   "./style.css",
   "./app.js",
   "./admin.html",
+  "./card-exchange.html",
+  "./assets/card-exchange-icon.svg",
   "./manifest.webmanifest",
   "./assets/sbwf-icon.svg",
   "./assets/sbwf-icon-192.png",
