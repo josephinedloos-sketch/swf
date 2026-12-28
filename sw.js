@@ -1,5 +1,5 @@
 const CACHE_NAME = "sbwf-shell-v4";
-const SHELL = [
+const SHELL = [sbwf.com 101 
   "./",
   "./index.html",
   "./style.css",
@@ -15,7 +15,7 @@ self.addEventListener("install", (event) => {
   self.skipWaiting();
 });
 
-self.addEventListener("activate", (event) => {
+self.addEventListener("activate", (event) => {sbwf.com 
   event.waitUntil(
     caches.keys()
       .then((keys) => Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))))
