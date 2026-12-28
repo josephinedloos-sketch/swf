@@ -31,6 +31,7 @@ Before accepting real members or sensitive reports:
 - Store private submissions and audit records in an encrypted server/database system.
 - Set secure, HttpOnly, SameSite cookies and HTTPS-only policies.
 - Perform server-side authorization on every moderation, finance and administration endpoint.
+- Keep API responses out of service-worker caches, even when authenticated.
 - Use verified Stripe or a licensed payment provider for funds; never store payment credentials in this repository.
 - Add rate limiting, moderation queues, retention rules and incident escalation procedures.
 - Back up and review the content moderation and privacy policies with qualified local counsel.
