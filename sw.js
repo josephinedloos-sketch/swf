@@ -1,10 +1,12 @@
-const CACHE_NAME = "sbwf-shell-v3";
+const CACHE_NAME = "sbwf-shell-v4";
 const SHELL = [
   "./",
   "./index.html",
   "./style.css",
   "./app.js",
   "./admin.html",
+  "./card-exchange.html",
+  "./assets/card-exchange-icon.svg",
   "./manifest.webmanifest",
   "./assets/sbwf-icon.svg",
   "./assets/sbwf-icon-192.png",

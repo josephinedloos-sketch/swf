@@ -11,6 +11,7 @@ Supreme Brotherhood World Forum is a static, mobile-first community website depl
 - Regional public-news feeds with source links
 - Member forum, profile, reports and moderation demos
 - Owner/administrator review console
+- Card exchange information landing page
 - Responsive navigation and mobile layout
 
 ## Run locally
