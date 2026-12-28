@@ -9,6 +9,7 @@ Supreme Brotherhood World Forum is a static, mobile-first community website depl
 - Public radio station directory and browser audio playback
 - On-device AI presenter script studio using browser speech synthesis
 - Regional public-news feeds with source links
+- Optional Icecast public-stats metadata for selected radio mounts
 - Member forum, profile, reports and moderation demos
 - Owner/administrator review console
 - Responsive navigation and mobile layout
